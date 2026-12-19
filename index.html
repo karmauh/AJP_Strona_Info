@@ -4,149 +4,224 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Autor index: 30357 | Grzybobranie</title>
+<meta name="description" content="Grzybobranie: krótka gra przeglądarkowa. Łap grzyby do koszyka, omijaj muchomory i buduj serię.">
+<meta name="author" content="Mikołaj Bożko">
+<meta name="theme-color" content="#c8442f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grzybobranie | Autor index: 30357">
+<meta property="og:description" content="Łap grzyby do koszyka, omijaj muchomory i buduj serię. Gra działa w przeglądarce i na telefonie.">
+<meta property="og:url" content="https://www.mikolajbozko.com/AJP_Strona_Info/">
+<meta property="og:locale" content="pl_PL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='12' y='15' width='8' height='13' rx='3' fill='%23efe6d2'/%3E%3Cpath d='M3 18a13 12 0 0 1 26 0z' fill='%23c8442f'/%3E%3Ccircle cx='11' cy='12' r='2' fill='%23fff'/%3E%3Ccircle cx='20' cy='10' r='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#10231a;--panel:#173326;--accent:#f2b33d;--text:#eef3ea;--muted:#a9bfae}
+:root{--paper:#f4efe4;--ink:#23261f;--moss:#4f7a4a;--red:#c8442f;--muted:#5e6357;--line:#d9d1bf}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-.ribbon{background:linear-gradient(90deg,#a92c25,#d8432f 50%,#a92c25);color:#fff;text-align:center;padding:.75rem 1rem;font-weight:600;box-shadow:0 3px 12px rgba(0,0,0,.45)}
-.ribbon strong{color:#ffe08a}
-.ribbon small{display:block;font-weight:400;opacity:.9;font-size:.8rem}
-header{text-align:center;padding:3rem 1rem 1.5rem}
-h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.1;margin:0;color:var(--accent)}
-.subtitle{font-size:clamp(1.3rem,3vw,1.8rem);margin:.6rem 0 0;font-weight:700}
-.lead{font-size:1.15rem;color:var(--muted);max-width:42rem;margin:1rem auto 0}
-main{max-width:960px;margin:0 auto;padding:0 1rem 3rem}
-.game{background:var(--panel);border-radius:14px;padding:1.25rem;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.game h2{margin:0 0 .75rem}
-.hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-weight:600;margin-bottom:.5rem}
-canvas{display:block;width:100%;height:auto;border-radius:10px;background:#1d3b2b;touch-action:none;cursor:pointer}
-.controls{display:flex;gap:.75rem;margin-top:.75rem;flex-wrap:wrap;align-items:center}
-button{font:inherit;font-weight:700;background:var(--accent);color:#2a1a00;border:0;border-radius:8px;padding:.6rem 1.3rem;cursor:pointer}
-button:hover{filter:brightness(1.08)}
-button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.hint{color:var(--muted);font-size:.9rem}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem}
-.card{background:var(--panel);border-radius:12px;padding:1rem 1.25rem}
-.card h3{margin:.2rem 0 .4rem;color:var(--accent)}
-.card p{margin:0;color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2rem 1rem;border-top:1px solid #24493a}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Noto Sans",system-ui,sans-serif}
+.ribbon{background:var(--red);color:#fff;padding:.6rem 1rem;text-align:center;font-size:.95rem}
+.ribbon small{display:block;opacity:.88;font-size:.78rem}
+.wrap{max-width:760px;margin:0 auto;padding:0 1.25rem}
+header{padding:2.5rem 0 1.25rem}
+h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,9vw,4.6rem);line-height:1;margin:0}
+header p{margin:.9rem 0 0;color:var(--muted);max-width:34rem}
+h2{font-size:1.6rem;margin:2.5rem 0 .5rem}
+.board{border:2px solid var(--ink);background:#fff}
+.hud{display:flex;gap:1.25rem;flex-wrap:wrap;padding:.45rem .75rem;border-bottom:2px solid var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.hud .best{margin-left:auto}
+canvas{display:block;width:100%;aspect-ratio:8/5;touch-action:none;cursor:pointer}
+.bar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.75rem}
+button{font:inherit;font-weight:600;background:var(--ink);color:var(--paper);border:0;padding:.55rem 1.25rem;cursor:pointer}
+button:hover{background:var(--moss)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hint{margin:0;color:var(--muted);font-size:.9rem}
+ul{padding-left:1.2rem;margin:.5rem 0}
+li{margin:.25rem 0}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.4em;vertical-align:-.05em}
+a{color:var(--moss)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+footer{margin-top:3rem;padding:1.25rem 0 2.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="ribbon" role="note">
-Ta strona kosztowała <strong>ok. 4,20 zł</strong> (1,15 USD), zużyła <strong>ok. 0,05 kWh</strong> energii i <strong>ok. 0,2 l</strong> wody. Wygenerował ją model <strong>Claude Opus 5.5</strong> (Anthropic).
+Ta strona kosztowała <b>ok. 4,20 zł</b> (1,15 USD), zużyła <b>ok. 0,05 kWh</b> energii i <b>ok. 0,2 l</b> wody. Wygenerował ją model <b>Claude Opus 5.5</b> (Anthropic).
 <small>Koszt odczytany z licznika sesji Claude Code (691 tys. tokenów, w większości z pamięci podręcznej), przeliczony po kursie ok. 3,65 zł/USD. Energia i woda to szacunki, a nie pomiary.</small>
 </div>
 
+<div class="wrap">
 <header>
 <h1>Autor index: 30357</h1>
-<p class="subtitle">Grzybobranie: Leśny Sprint</p>
-<p class="lead">Las pełen prawdziwków, mało czasu i coraz szybciej spadające grzyby. Złap jak najwięcej, omijaj muchomory i pobij swój rekord. Gra działa od razu w przeglądarce, bez instalacji.</p>
+<p>Grzybobranie. Łapiesz grzyby do koszyka i omijasz muchomory. Im dłuższa seria bez pomyłki, tym więcej punktów za każdy grzyb.</p>
 </header>
 
 <main>
-<section class="game" aria-labelledby="game-title">
-<h2 id="game-title">Zagraj teraz</h2>
-<div class="hud" aria-live="polite">
+<section aria-label="Gra Grzybobranie">
+<div class="board">
+<div class="hud">
 <span>Punkty: <span id="score">0</span></span>
 <span>Życia: <span id="lives">3</span></span>
-<span>Rekord: <span id="best">0</span></span>
+<span>Seria: x<span id="combo">1</span></span>
+<span class="best">Rekord: <span id="best">0</span></span>
 </div>
-<canvas id="game" width="640" height="400" aria-label="Plansza gry Grzybobranie"></canvas>
-<div class="controls">
+<canvas id="game" aria-label="Plansza gry Grzybobranie"></canvas>
+</div>
+<div class="bar">
 <button id="start" type="button">Start</button>
-<span class="hint">Sterowanie: strzałki lub A/D, mysz albo dotyk. Spacja: start i pauza.</span>
+<p class="hint" id="hint">Strzałki lub A/D przesuwają koszyk, możesz też użyć myszy. Spacja: start i pauza.</p>
 </div>
+<p class="sr-only" id="status" aria-live="polite"></p>
 </section>
 
-<section class="features" aria-label="Zalety gry">
-<div class="card"><h3>Prosta rozgrywka</h3><p>Prawdziwek to 10 punktów, złoty grzyb 50 punktów. Muchomor zabiera jedno życie.</p></div>
-<div class="card"><h3>Rosnące tempo</h3><p>Im więcej punktów, tym szybciej spadają grzyby i tym częściej się pojawiają.</p></div>
-<div class="card"><h3>Twój rekord</h3><p>Najlepszy wynik zapisuje się w przeglądarce, więc możesz wrócić i go poprawić.</p></div>
-</section>
+<h2>Jak grać</h2>
+<ul>
+<li><span class="dot" style="background:#8a5a2b"></span>Prawdziwek: 10 punktów razy mnożnik serii.</li>
+<li><span class="dot" style="background:#e0b12a"></span>Złoty grzyb: 50 punktów razy mnożnik. Pojawia się rzadko.</li>
+<li><span class="dot" style="background:#c8442f"></span>Muchomor: tracisz życie i serię.</li>
+<li>Co 5 złapanych grzybów z rzędu mnożnik rośnie o 1, maksymalnie do x5. Przepuszczony grzyb zeruje serię.</li>
+<li>Masz trzy życia, a grzyby spadają coraz szybciej.</li>
+</ul>
+
+<h2>O stronie</h2>
+<p>Strona powstała na laboratorium z Narzędzi handlu elektronicznego w Akademii im. Jakuba z Paradyża. Pierwszą wersję wygenerował model językowy na podstawie jednego promptu. Potem przebudowałem ją: ostrzejsza grafika na ekranach o wysokiej rozdzielczości, mnożnik serii, sterowanie dopasowane do telefonu i nowy wygląd. Kod źródłowy jest w <a href="https://github.com/karmauh/AJP_Strona_Info">repozytorium na GitHubie</a>.</p>
 </main>
 
 <footer>
-Strona wykonana w ramach laboratorium z Narzędzi handlu elektronicznego. Autor index: 30357.
+Mikołaj Bożko, nr indeksu 30357 · <a href="https://www.mikolajbozko.com/">mikolajbozko.com</a> · <a href="https://github.com/karmauh/AJP_Strona_Info">kod źródłowy</a>
 </footer>
+</div>
 
 <script>
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
-const W = canvas.width;
-const H = canvas.height;
-const scoreEl = document.getElementById('score');
-const livesEl = document.getElementById('lives');
-const bestEl = document.getElementById('best');
-const startBtn = document.getElementById('start');
-const GROUND = H - 30;
+const W = 640;
+const H = 400;
+const GROUND = H - 34;
+const $ = id => document.getElementById(id);
+const scoreEl = $('score');
+const livesEl = $('lives');
+const comboEl = $('combo');
+const bestEl = $('best');
+const startBtn = $('start');
+const statusEl = $('status');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (matchMedia('(pointer: coarse)').matches) {
+  $('hint').textContent = 'Przeciągaj palcem po planszy, żeby przesuwać koszyk. Dotknij planszy, żeby zacząć.';
+}
+
+function fit() {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+fit();
+addEventListener('resize', fit);
 
 let best = 0;
 try { best = Number(localStorage.getItem('grzybobranie-best')) || 0; } catch (e) {}
-bestEl.textContent = best;
 
 let state = 'menu';
 let score = 0;
 let lives = 3;
+let streak = 0;
 let items = [];
+let popups = [];
 let spawnTimer = 0;
+let shake = 0;
 let last = 0;
-const player = { x: W / 2, w: 90, h: 26, speed: 460 };
+const player = { x: W / 2, w: 92, h: 28, speed: 470 };
 const keys = { left: false, right: false };
 
-const trees = Array.from({ length: 9 }, (_, i) => ({
-  x: i * (W / 8) + (Math.random() * 30 - 15),
-  h: 140 + Math.random() * 90
+const trees = [
+  [40, 150, 0], [130, 120, 0], [250, 160, 0], [380, 130, 0], [500, 155, 0], [610, 125, 0],
+  [85, 200, 1], [200, 230, 1], [330, 190, 1], [455, 220, 1], [575, 205, 1]
+];
+const leaves = reduceMotion ? [] : Array.from({ length: 7 }, () => ({
+  x: Math.random() * W,
+  y: Math.random() * H,
+  vx: 10 + Math.random() * 20,
+  vy: 15 + Math.random() * 20,
+  a: Math.random() * Math.PI * 2,
+  va: (Math.random() - 0.5) * 3
 }));
 
-function reset() {
-  score = 0;
-  lives = 3;
-  items = [];
-  spawnTimer = 0;
-  player.x = W / 2;
-  updateHud();
-}
+const multiplier = () => Math.min(1 + Math.floor(streak / 5), 5);
 
 function updateHud() {
   scoreEl.textContent = score;
   livesEl.textContent = lives;
+  comboEl.textContent = multiplier();
   bestEl.textContent = best;
+}
+updateHud();
+
+function reset() {
+  score = 0;
+  lives = 3;
+  streak = 0;
+  items = [];
+  popups = [];
+  spawnTimer = 0;
+  player.x = W / 2;
+  updateHud();
 }
 
 function toggle() {
   if (state === 'menu' || state === 'over') {
     reset();
     state = 'play';
+    statusEl.textContent = 'Gra rozpoczęta.';
   } else if (state === 'play') {
     state = 'pause';
+    statusEl.textContent = 'Pauza.';
   } else {
     state = 'play';
+    statusEl.textContent = 'Gra wznowiona.';
   }
   startBtn.textContent = state === 'play' ? 'Pauza' : 'Start';
 }
 
 function gameOver() {
   state = 'over';
-  startBtn.textContent = 'Zagraj ponownie';
-  if (score > best) {
+  startBtn.textContent = 'Jeszcze raz';
+  const record = score > best;
+  if (record) {
     best = score;
     try { localStorage.setItem('grzybobranie-best', String(best)); } catch (e) {}
   }
   updateHud();
+  statusEl.textContent = 'Koniec gry. Wynik: ' + score + (record ? '. Nowy rekord.' : '. Rekord: ' + best + '.');
 }
 
 function spawn() {
   const r = Math.random();
   const type = r < 0.07 ? 'gold' : r < 0.35 ? 'bad' : 'good';
-  const base = Math.min(120 + score * 0.6, 400);
-  items.push({
-    x: 24 + Math.random() * (W - 48),
-    y: -20,
-    vy: base * (0.8 + Math.random() * 0.4),
-    type,
-    r: 16
-  });
+  const base = Math.min(120 + score * 0.25, 400);
+  items.push({ x: 24 + Math.random() * (W - 48), y: -20, vy: base * (0.8 + Math.random() * 0.4), type, r: 16 });
+}
+
+function popup(x, y, text, color) {
+  popups.push({ x, y, text, color, t: 0 });
+}
+
+function catchItem(it) {
+  if (it.type === 'bad') {
+    lives -= 1;
+    streak = 0;
+    shake = reduceMotion ? 0 : 0.35;
+    popup(it.x, it.y, '-1 życie', '#c8442f');
+    if (lives <= 0) gameOver();
+    return;
+  }
+  const pts = (it.type === 'gold' ? 50 : 10) * multiplier();
+  score += pts;
+  streak += 1;
+  popup(it.x, it.y, '+' + pts, it.type === 'gold' ? '#b8860b' : '#2f5d2b');
 }
 
 function update(dt) {
@@ -157,55 +232,79 @@ function update(dt) {
   spawnTimer -= dt;
   if (spawnTimer <= 0) {
     spawn();
-    spawnTimer = Math.max(0.35, 1.1 - score / 600);
+    spawnTimer = Math.max(0.35, 1.1 - score / 1500);
   }
 
   const top = GROUND - player.h;
   for (let i = items.length - 1; i >= 0; i--) {
     const it = items[i];
     it.y += it.vy * dt;
-    const caught = it.y + it.r >= top && it.y - it.r <= GROUND && Math.abs(it.x - player.x) < player.w / 2 + it.r * 0.4;
-    if (caught) {
+    const hit = it.y + it.r >= top && it.y - it.r <= GROUND && Math.abs(it.x - player.x) < player.w / 2 + it.r * 0.4;
+    if (hit) {
       items.splice(i, 1);
-      if (it.type === 'good') score += 10;
-      else if (it.type === 'gold') score += 50;
-      else {
-        lives -= 1;
-        if (lives <= 0) {
-          gameOver();
-          return;
-        }
-      }
+      catchItem(it);
       updateHud();
+      if (state !== 'play') return;
     } else if (it.y - it.r > H) {
       items.splice(i, 1);
+      if (it.type !== 'bad' && streak > 0) {
+        streak = 0;
+        updateHud();
+      }
     }
   }
 }
 
+function animate(dt) {
+  shake = Math.max(0, shake - dt);
+  for (let i = popups.length - 1; i >= 0; i--) {
+    popups[i].t += dt;
+    popups[i].y -= 40 * dt;
+    if (popups[i].t > 0.8) popups.splice(i, 1);
+  }
+  for (const l of leaves) {
+    l.x += l.vx * dt;
+    l.y += l.vy * dt;
+    l.a += l.va * dt;
+    if (l.y > GROUND) { l.y = -10; l.x = Math.random() * W; }
+    if (l.x > W + 10) l.x = -10;
+  }
+}
+
 function drawBackground() {
-  ctx.fillStyle = '#1d3b2b';
+  ctx.fillStyle = '#dfe9d3';
   ctx.fillRect(0, 0, W, H);
-  for (const t of trees) {
-    ctx.fillStyle = '#4a3222';
-    ctx.fillRect(t.x - 6, GROUND - 40, 12, 40);
-    ctx.fillStyle = '#143022';
+  for (const [x, h, layer] of trees) {
+    ctx.fillStyle = layer ? '#5b4030' : '#9a8a72';
+    ctx.fillRect(x - 5, GROUND - 36, 10, 36);
+    ctx.fillStyle = layer ? '#4f7a4a' : '#a8c09a';
     ctx.beginPath();
-    ctx.moveTo(t.x, GROUND - t.h);
-    ctx.lineTo(t.x - 45, GROUND - 30);
-    ctx.lineTo(t.x + 45, GROUND - 30);
+    ctx.moveTo(x, GROUND - h);
+    ctx.lineTo(x - 44, GROUND - 28);
+    ctx.lineTo(x + 44, GROUND - 28);
     ctx.closePath();
     ctx.fill();
   }
-  ctx.fillStyle = '#3c5a2a';
+  ctx.fillStyle = '#c98a3a';
+  for (const l of leaves) {
+    ctx.save();
+    ctx.translate(l.x, l.y);
+    ctx.rotate(l.a);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 6, 3, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.fillStyle = '#6b8f3e';
   ctx.fillRect(0, GROUND, W, H - GROUND);
 }
 
 function drawMushroom(it) {
-  ctx.fillStyle = '#f3ead8';
-  ctx.fillRect(it.x - 6, it.y - 2, 12, 16);
-  const cap = it.type === 'good' ? '#8a5a2b' : it.type === 'gold' ? '#f2c230' : '#d8432f';
-  ctx.fillStyle = cap;
+  ctx.fillStyle = '#efe6d2';
+  ctx.beginPath();
+  ctx.ellipse(it.x, it.y + 7, 6, 9, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = it.type === 'good' ? '#8a5a2b' : it.type === 'gold' ? '#e0b12a' : '#c8442f';
   ctx.beginPath();
   ctx.arc(it.x, it.y, it.r, Math.PI, 0);
   ctx.closePath();
@@ -219,16 +318,17 @@ function drawMushroom(it) {
     }
   }
   if (it.type === 'gold') {
-    ctx.strokeStyle = '#fff6c4';
+    ctx.strokeStyle = '#fff4c2';
     ctx.lineWidth = 2;
     ctx.stroke();
   }
 }
 
 function drawBasket() {
+  const dx = shake > 0 ? Math.sin(shake * 70) * 5 : 0;
   const top = GROUND - player.h;
-  const l = player.x - player.w / 2;
-  const r = player.x + player.w / 2;
+  const l = player.x - player.w / 2 + dx;
+  const r = player.x + player.w / 2 + dx;
   ctx.fillStyle = '#b07a3c';
   ctx.beginPath();
   ctx.moveTo(l, top);
@@ -241,21 +341,31 @@ function drawBasket() {
   ctx.lineWidth = 2;
   for (let y = top + 7; y < GROUND; y += 7) {
     ctx.beginPath();
-    ctx.moveTo(l + 4, y);
-    ctx.lineTo(r - 4, y);
+    ctx.moveTo(l + 5, y);
+    ctx.lineTo(r - 5, y);
     ctx.stroke();
   }
 }
 
-function drawOverlay(title, text) {
-  ctx.fillStyle = 'rgba(0,0,0,0.55)';
-  ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = '#f2b33d';
+function drawPopups() {
   ctx.textAlign = 'center';
-  ctx.font = 'bold 38px system-ui, sans-serif';
-  ctx.fillText(title, W / 2, H / 2 - 12);
-  ctx.fillStyle = '#eef3ea';
-  ctx.font = '18px system-ui, sans-serif';
+  ctx.font = '600 16px "Noto Sans", sans-serif';
+  for (const p of popups) {
+    ctx.globalAlpha = 1 - p.t / 0.8;
+    ctx.fillStyle = p.color;
+    ctx.fillText(p.text, p.x, p.y);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawOverlay(title, text) {
+  ctx.fillStyle = 'rgba(244,239,228,0.86)';
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#23261f';
+  ctx.textAlign = 'center';
+  ctx.font = '800 40px Fraunces, Georgia, serif';
+  ctx.fillText(title, W / 2, H / 2 - 10);
+  ctx.font = '16px "Noto Sans", sans-serif';
   ctx.fillText(text, W / 2, H / 2 + 24);
 }
 
@@ -263,33 +373,37 @@ function draw() {
   drawBackground();
   items.forEach(drawMushroom);
   drawBasket();
-  if (state === 'menu') drawOverlay('Grzybobranie', 'Kliknij planszę lub naciśnij Spację, aby zacząć');
-  if (state === 'pause') drawOverlay('Pauza', 'Spacja lub przycisk, aby wrócić do gry');
-  if (state === 'over') drawOverlay('Koniec gry', 'Wynik: ' + score + '. Kliknij, aby zagrać ponownie');
+  drawPopups();
+  if (state === 'menu') drawOverlay('Grzybobranie', 'Kliknij planszę albo naciśnij Spację');
+  if (state === 'pause') drawOverlay('Pauza', 'Spacja albo przycisk, żeby wrócić');
+  if (state === 'over') drawOverlay('Koniec gry', 'Wynik: ' + score + '. Kliknij, żeby zagrać jeszcze raz');
 }
 
 function loop(t) {
   const dt = Math.min((t - last) / 1000, 0.05);
   last = t;
   if (state === 'play') update(dt);
+  if (state !== 'pause') animate(dt);
   draw();
   requestAnimationFrame(loop);
 }
 
-startBtn.addEventListener('click', toggle);
-
-canvas.addEventListener('pointerdown', () => {
-  if (state !== 'play') toggle();
-});
-
-canvas.addEventListener('pointermove', e => {
+function movePointer(e) {
   const rect = canvas.getBoundingClientRect();
   player.x = (e.clientX - rect.left) / rect.width * W;
+}
+
+startBtn.addEventListener('click', toggle);
+
+canvas.addEventListener('pointerdown', e => {
+  if (state !== 'play') toggle();
+  movePointer(e);
 });
+canvas.addEventListener('pointermove', movePointer);
 
 document.addEventListener('keydown', e => {
   if (e.code === 'Space') {
-    if (e.target.tagName === 'BUTTON') return;
+    if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A') return;
     e.preventDefault();
     toggle();
     return;
