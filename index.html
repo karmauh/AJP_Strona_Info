@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autor index: 30357 | Grzybobranie</title>
+<style>
+:root{--bg:#10231a;--panel:#173326;--accent:#f2b33d;--text:#eef3ea;--muted:#a9bfae}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.ribbon{background:linear-gradient(90deg,#a92c25,#d8432f 50%,#a92c25);color:#fff;text-align:center;padding:.75rem 1rem;font-weight:600;box-shadow:0 3px 12px rgba(0,0,0,.45)}
+.ribbon strong{color:#ffe08a}
+.ribbon small{display:block;font-weight:400;opacity:.9;font-size:.8rem}
+header{text-align:center;padding:3rem 1rem 1.5rem}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.1;margin:0;color:var(--accent)}
+.subtitle{font-size:clamp(1.3rem,3vw,1.8rem);margin:.6rem 0 0;font-weight:700}
+.lead{font-size:1.15rem;color:var(--muted);max-width:42rem;margin:1rem auto 0}
+main{max-width:960px;margin:0 auto;padding:0 1rem 3rem}
+.game{background:var(--panel);border-radius:14px;padding:1.25rem;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.game h2{margin:0 0 .75rem}
+.hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-weight:600;margin-bottom:.5rem}
+canvas{display:block;width:100%;height:auto;border-radius:10px;background:#1d3b2b;touch-action:none;cursor:pointer}
+.controls{display:flex;gap:.75rem;margin-top:.75rem;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:700;background:var(--accent);color:#2a1a00;border:0;border-radius:8px;padding:.6rem 1.3rem;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hint{color:var(--muted);font-size:.9rem}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem}
+.card{background:var(--panel);border-radius:12px;padding:1rem 1.25rem}
+.card h3{margin:.2rem 0 .4rem;color:var(--accent)}
+.card p{margin:0;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2rem 1rem;border-top:1px solid #24493a}
+</style>
+</head>
+<body>
+<div class="ribbon" role="note">
+Ta strona kosztowała <strong>ok. 4,20 zł</strong> (1,15 USD), zużyła <strong>ok. 0,05 kWh</strong> energii i <strong>ok. 0,2 l</strong> wody. Wygenerował ją model <strong>Claude Opus 5.5</strong> (Anthropic).
+<small>Koszt odczytany z licznika sesji Claude Code (691 tys. tokenów, w większości z pamięci podręcznej), przeliczony po kursie ok. 3,65 zł/USD. Energia i woda to szacunki, a nie pomiary.</small>
+</div>
+
+<header>
+<h1>Autor index: 30357</h1>
+<p class="subtitle">Grzybobranie: Leśny Sprint</p>
+<p class="lead">Las pełen prawdziwków, mało czasu i coraz szybciej spadające grzyby. Złap jak najwięcej, omijaj muchomory i pobij swój rekord. Gra działa od razu w przeglądarce, bez instalacji.</p>
+</header>
+
+<main>
+<section class="game" aria-labelledby="game-title">
+<h2 id="game-title">Zagraj teraz</h2>
+<div class="hud" aria-live="polite">
+<span>Punkty: <span id="score">0</span></span>
+<span>Życia: <span id="lives">3</span></span>
+<span>Rekord: <span id="best">0</span></span>
+</div>
+<canvas id="game" width="640" height="400" aria-label="Plansza gry Grzybobranie"></canvas>
+<div class="controls">
+<button id="start" type="button">Start</button>
+<span class="hint">Sterowanie: strzałki lub A/D, mysz albo dotyk. Spacja: start i pauza.</span>
+</div>
+</section>
+
+<section class="features" aria-label="Zalety gry">
+<div class="card"><h3>Prosta rozgrywka</h3><p>Prawdziwek to 10 punktów, złoty grzyb 50 punktów. Muchomor zabiera jedno życie.</p></div>
+<div class="card"><h3>Rosnące tempo</h3><p>Im więcej punktów, tym szybciej spadają grzyby i tym częściej się pojawiają.</p></div>
+<div class="card"><h3>Twój rekord</h3><p>Najlepszy wynik zapisuje się w przeglądarce, więc możesz wrócić i go poprawić.</p></div>
+</section>
+</main>
+
+<footer>
+Strona wykonana w ramach laboratorium z Narzędzi handlu elektronicznego. Autor index: 30357.
+</footer>
+
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const W = canvas.width;
+const H = canvas.height;
+const scoreEl = document.getElementById('score');
+const livesEl = document.getElementById('lives');
+const bestEl = document.getElementById('best');
+const startBtn = document.getElementById('start');
+const GROUND = H - 30;
+
+let best = 0;
+try { best = Number(localStorage.getItem('grzybobranie-best')) || 0; } catch (e) {}
+bestEl.textContent = best;
+
+let state = 'menu';
+let score = 0;
+let lives = 3;
+let items = [];
+let spawnTimer = 0;
+let last = 0;
+const player = { x: W / 2, w: 90, h: 26, speed: 460 };
+const keys = { left: false, right: false };
+
+const trees = Array.from({ length: 9 }, (_, i) => ({
+  x: i * (W / 8) + (Math.random() * 30 - 15),
+  h: 140 + Math.random() * 90
+}));
+
+function reset() {
+  score = 0;
+  lives = 3;
+  items = [];
+  spawnTimer = 0;
+  player.x = W / 2;
+  updateHud();
+}
+
+function updateHud() {
+  scoreEl.textContent = score;
+  livesEl.textContent = lives;
+  bestEl.textContent = best;
+}
+
+function toggle() {
+  if (state === 'menu' || state === 'over') {
+    reset();
+    state = 'play';
+  } else if (state === 'play') {
+    state = 'pause';
+  } else {
+    state = 'play';
+  }
+  startBtn.textContent = state === 'play' ? 'Pauza' : 'Start';
+}
+
+function gameOver() {
+  state = 'over';
+  startBtn.textContent = 'Zagraj ponownie';
+  if (score > best) {
+    best = score;
+    try { localStorage.setItem('grzybobranie-best', String(best)); } catch (e) {}
+  }
+  updateHud();
+}
+
+function spawn() {
+  const r = Math.random();
+  const type = r < 0.07 ? 'gold' : r < 0.35 ? 'bad' : 'good';
+  const base = Math.min(120 + score * 0.6, 400);
+  items.push({
+    x: 24 + Math.random() * (W - 48),
+    y: -20,
+    vy: base * (0.8 + Math.random() * 0.4),
+    type,
+    r: 16
+  });
+}
+
+function update(dt) {
+  if (keys.left) player.x -= player.speed * dt;
+  if (keys.right) player.x += player.speed * dt;
+  player.x = Math.max(player.w / 2, Math.min(W - player.w / 2, player.x));
+
+  spawnTimer -= dt;
+  if (spawnTimer <= 0) {
+    spawn();
+    spawnTimer = Math.max(0.35, 1.1 - score / 600);
+  }
+
+  const top = GROUND - player.h;
+  for (let i = items.length - 1; i >= 0; i--) {
+    const it = items[i];
+    it.y += it.vy * dt;
+    const caught = it.y + it.r >= top && it.y - it.r <= GROUND && Math.abs(it.x - player.x) < player.w / 2 + it.r * 0.4;
+    if (caught) {
+      items.splice(i, 1);
+      if (it.type === 'good') score += 10;
+      else if (it.type === 'gold') score += 50;
+      else {
+        lives -= 1;
+        if (lives <= 0) {
+          gameOver();
+          return;
+        }
+      }
+      updateHud();
+    } else if (it.y - it.r > H) {
+      items.splice(i, 1);
+    }
+  }
+}
+
+function drawBackground() {
+  ctx.fillStyle = '#1d3b2b';
+  ctx.fillRect(0, 0, W, H);
+  for (const t of trees) {
+    ctx.fillStyle = '#4a3222';
+    ctx.fillRect(t.x - 6, GROUND - 40, 12, 40);
+    ctx.fillStyle = '#143022';
+    ctx.beginPath();
+    ctx.moveTo(t.x, GROUND - t.h);
+    ctx.lineTo(t.x - 45, GROUND - 30);
+    ctx.lineTo(t.x + 45, GROUND - 30);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.fillStyle = '#3c5a2a';
+  ctx.fillRect(0, GROUND, W, H - GROUND);
+}
+
+function drawMushroom(it) {
+  ctx.fillStyle = '#f3ead8';
+  ctx.fillRect(it.x - 6, it.y - 2, 12, 16);
+  const cap = it.type === 'good' ? '#8a5a2b' : it.type === 'gold' ? '#f2c230' : '#d8432f';
+  ctx.fillStyle = cap;
+  ctx.beginPath();
+  ctx.arc(it.x, it.y, it.r, Math.PI, 0);
+  ctx.closePath();
+  ctx.fill();
+  if (it.type === 'bad') {
+    ctx.fillStyle = '#ffffff';
+    for (const [dx, dy] of [[-7, -5], [3, -10], [8, -4], [-1, -3]]) {
+      ctx.beginPath();
+      ctx.arc(it.x + dx, it.y + dy, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  if (it.type === 'gold') {
+    ctx.strokeStyle = '#fff6c4';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+}
+
+function drawBasket() {
+  const top = GROUND - player.h;
+  const l = player.x - player.w / 2;
+  const r = player.x + player.w / 2;
+  ctx.fillStyle = '#b07a3c';
+  ctx.beginPath();
+  ctx.moveTo(l, top);
+  ctx.lineTo(r, top);
+  ctx.lineTo(r - 10, GROUND);
+  ctx.lineTo(l + 10, GROUND);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = '#7d5326';
+  ctx.lineWidth = 2;
+  for (let y = top + 7; y < GROUND; y += 7) {
+    ctx.beginPath();
+    ctx.moveTo(l + 4, y);
+    ctx.lineTo(r - 4, y);
+    ctx.stroke();
+  }
+}
+
+function drawOverlay(title, text) {
+  ctx.fillStyle = 'rgba(0,0,0,0.55)';
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#f2b33d';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 38px system-ui, sans-serif';
+  ctx.fillText(title, W / 2, H / 2 - 12);
+  ctx.fillStyle = '#eef3ea';
+  ctx.font = '18px system-ui, sans-serif';
+  ctx.fillText(text, W / 2, H / 2 + 24);
+}
+
+function draw() {
+  drawBackground();
+  items.forEach(drawMushroom);
+  drawBasket();
+  if (state === 'menu') drawOverlay('Grzybobranie', 'Kliknij planszę lub naciśnij Spację, aby zacząć');
+  if (state === 'pause') drawOverlay('Pauza', 'Spacja lub przycisk, aby wrócić do gry');
+  if (state === 'over') drawOverlay('Koniec gry', 'Wynik: ' + score + '. Kliknij, aby zagrać ponownie');
+}
+
+function loop(t) {
+  const dt = Math.min((t - last) / 1000, 0.05);
+  last = t;
+  if (state === 'play') update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+
+startBtn.addEventListener('click', toggle);
+
+canvas.addEventListener('pointerdown', () => {
+  if (state !== 'play') toggle();
+});
+
+canvas.addEventListener('pointermove', e => {
+  const rect = canvas.getBoundingClientRect();
+  player.x = (e.clientX - rect.left) / rect.width * W;
+});
+
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space') {
+    if (e.target.tagName === 'BUTTON') return;
+    e.preventDefault();
+    toggle();
+    return;
+  }
+  if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = true;
+  if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = true;
+  if (state === 'play' && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) e.preventDefault();
+});
+
+document.addEventListener('keyup', e => {
+  if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = false;
+  if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = false;
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && state === 'play') toggle();
+});
+
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
